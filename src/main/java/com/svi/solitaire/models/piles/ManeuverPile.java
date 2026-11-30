@@ -1,5 +1,6 @@
 package com.svi.solitaire.models.piles;
 
+import com.svi.solitaire.enums.Constants;
 import com.svi.solitaire.enums.Rank;
 import com.svi.solitaire.models.Card;
 
@@ -144,11 +145,15 @@ public class ManeuverPile implements Pile {
             throw new IndexOutOfBoundsException("Invalid card index: " + index);
         }
 
+        if (index < hiddenCards.size() && !Constants.SHOW_CARDS) {
+            return " ?";
+        }
+
         return Stream.concat(hiddenCards.stream(), visibleCards.stream())
                 .skip(index)
                 .findFirst()
                 .orElseThrow()
-                .toString();   // swap for " ?" when index < hiddenCards.size() to hide cards
+                .toString();
     }
 
     /**

@@ -15,6 +15,7 @@ public final class Constants {
     public static final int CARD_PER_SUIT = 13;
 
     // Game Constants
+    public static final boolean SHOW_CARDS = false;
     public static final int MANEUVER_COLUMNS = 7;
     public static final int MANEUVER_ROWS = 7;
     public static final int MAX_MOVES = 5000;
