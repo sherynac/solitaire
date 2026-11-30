@@ -18,6 +18,12 @@ import java.util.List;
  */
 public class MoveEvaluator {
 
+    private BoardAnalyzer boardAnalyzer;
+
+    public MoveEvaluator(BoardAnalyzer boardAnalyzer) {
+        this.boardAnalyzer = boardAnalyzer;
+    }
+
     /**
      * Returns the highest-scoring move, or null when nothing scores above 0.
      *
@@ -72,19 +78,19 @@ public class MoveEvaluator {
             return 0;
         }
 
-        if (isSafeForFoundation(card, game)) {
-            return Constants.SAFE_FOUNDATION + hiddenCardsUnder(move, game);   // tie-break: dig the deepest column
+        if (boardAnalyzer.isSafeForFoundation(card, game)) {
+            return Constants.SAFE_FOUNDATION + boardAnalyzer.hiddenCardsUnder(move, game);   // tie-break: dig the deepest column
         }
 
         if (move.type().isFromTalon()) {
             return Constants.TALON_TO_FOUNDATION;
         }
 
-        if (revealsHiddenCard(move, game)) {
-            return Constants.REVEAL + hiddenCardsUnder(move, game);
+        if (boardAnalyzer.revealsHiddenCard(move, game)) {
+            return Constants.REVEAL + boardAnalyzer.hiddenCardsUnder(move, game);
         }
 
-        if (emptiesColumn(move, game)) {
+        if (boardAnalyzer.emptiesColumn(move, game)) {
             return Constants.EMPTY_COLUMN;
         }
 
@@ -99,10 +105,10 @@ public class MoveEvaluator {
      * @return evaluation score of a move
      */
     private int evaluateTalonToManeuver(Move move, Game game) {
-        boolean followUp = hasFollowUp(move, game);
+        boolean followUp = boardAnalyzer.hasFollowUp(move, game);
 
         // a king from the waste only goes to an empty column if something can follow it
-        if (isMoveToEmptyColumn(move, game) && !followUp) {
+        if (boardAnalyzer.isMoveToEmptyColumn(move, game) && !followUp) {
             return 0;
         }
 
@@ -117,171 +123,20 @@ public class MoveEvaluator {
      * @return evaluation score of a move
      */
     private int evaluateManeuverToManeuver(Move move, Game game) {
-        boolean reveals = revealsHiddenCard(move, game);
-        boolean empties = emptiesColumn(move, game);
+        boolean reveals = boardAnalyzer.revealsHiddenCard(move, game);
+        boolean empties = boardAnalyzer.emptiesColumn(move, game);
 
         if (!reveals && !empties) {
             return 0;
         }
 
-        int score = reveals ? Constants.REVEAL + hiddenCardsUnder(move, game) : Constants.EMPTY_COLUMN;
+        int score = reveals ? Constants.REVEAL + boardAnalyzer.hiddenCardsUnder(move, game) : Constants.EMPTY_COLUMN;
 
-        if (hasFollowUp(move, game)) {
+        if (boardAnalyzer.hasFollowUp(move, game)) {
             score += Constants.FOLLOW_UP_BONUS;
         }
 
         return score;
     }
 
-    /**
-     * Retrieves the top card of the sequence being moved.
-     *
-     * @param move to be evaluated move
-     * @param game current game state
-     * @return top card of the sequence being moved
-     */
-    private Card getMoveSequenceTopCard(Move move, Game game) {
-        if (move.type().isFromTalon()) {
-            return game.getTalon().peekWaste();
-        }
-
-        ManeuverPile maneuverPile = game.getManeuver().getColumn(move.source());
-        return maneuverPile.peekTop();
-    }
-
-    /**
-     * Checks if card can still be used to build sequences in the maneuver
-     *
-     * @param card the card to be placed in the foundation
-     * @param game current game state
-     * @return true if no sequences can be built; false otherwise
-     */
-    private boolean isSafeForFoundation(Card card, Game game) {
-        int rank = card.getRank().getValue();
-
-        if (rank <= 2) { // automatic A & 2
-            return true;
-        }
-
-        for (Suit suit : Suit.values()) {
-            Foundation foundationPile = game.getFoundation(suit);
-
-            if (suit.isRed() != card.isRed() && foundationPile.size() < rank - 1) {
-                return false;
-            }
-        }
-
-        return true;
-    }
-
-    /**
-     * Checks if the move will flip a hidden card
-     *
-     * @param move to be evaluated move
-     * @param game current game state
-     * @return true if card will be revealed; false otherwise
-     */
-    private boolean revealsHiddenCard(Move move, Game game) {
-        if (move.source() == Constants.NONE) {
-            return false;
-        }
-
-        ManeuverPile sourcePile = game.getManeuver().getColumn(move.source());
-
-        return sourcePile.hasHiddenCards()
-                && move.cardCount() == sourcePile.visibleCount(); // when visible card is moved, hidden is flipped
-    }
-
-    /**
-     * Checks how much hidden cards are in a maneuver pile
-     *
-     * @param move to be evaluated move
-     * @param game current game state
-     * @return number of hidden cards in the pile
-     */
-    private int hiddenCardsUnder(Move move, Game game) {
-        if (move.source() == Constants.NONE) {
-            return 0;
-        }
-
-        ManeuverPile sourcePile = game.getManeuver().getColumn(move.source());
-
-        return sourcePile.hiddenCount();
-    }
-
-    /**
-     * Check if move will empty a column
-     *
-     * @param move to be evaluated move
-     * @param game current game state
-     * @return true if column is emptied; false otherwise
-     */
-    private boolean emptiesColumn(Move move, Game game) {
-        if (move.type().isFromTalon()) {
-            return false;
-        }
-
-        ManeuverPile sourcePile = game.getManeuver().getColumn(move.source());
-
-        return sourcePile.size() == move.cardCount()
-                && !isMoveToEmptyColumn(move, game);
-    }
-
-    /**
-     * Checks if a move is towards an empty column
-     *
-     * @param move to be evaluated move
-     * @param game current game state
-     * @return true if move is to empty column; false otherwise
-     */
-    private boolean isMoveToEmptyColumn(Move move, Game game) {
-        ManeuverPile destinationPile = game.getManeuver().getColumn(move.destination());
-
-        return move.type().isToManeuver() && destinationPile.isEmpty();
-    }
-
-    /**
-     * Checks if the move would lead to more possible moves to reveal cards
-     *
-     * @param move to be evaluated move
-     * @param game current game state
-     * @return true if there is a follow-up move; false otherwise
-     */
-    private boolean hasFollowUp(Move move, Game game) {
-        Card exposed = getMoveSequenceTopCard(move, game);
-
-        if (exposed == null) {
-            return false;
-        }
-
-        if (!move.type().isFromTalon()) {
-            Card wasteTop = game.getTalon().peekWaste();
-            if (wasteTop != null && wasteTop.isOneLowerThan(exposed))  {
-                return true;
-            }
-        }
-
-        for (int col = 0; col < Constants.MANEUVER_COLUMNS; col++) {
-            boolean isSource = col == move.source();
-            boolean isDestination = move.type().isToManeuver() && col == move.destination();
-            if (isSource || isDestination) {
-                continue;
-            }
-
-            ManeuverPile column = game.getManeuver().getColumn(col);
-            Card topCard = column.cardFromTop(column.visibleCount() - 1);   // null if no visible cards
-
-            if (topCard != null && topCard.isOneLowerThan(exposed)) {
-                return true;
-            }
-        }
-
-        for (Card known : game.getTalon().knownCardsBelowTop()) {
-            if (known.isOneLowerThan(exposed)) {
-                return true;
-            }
-        }
-
-        return false;
-    }
 }

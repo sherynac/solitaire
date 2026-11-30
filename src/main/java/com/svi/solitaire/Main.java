@@ -3,6 +3,7 @@ package com.svi.solitaire;
 import com.svi.solitaire.game.GameManager;
 import com.svi.solitaire.game.GameRunner;
 import com.svi.solitaire.game.SimulationRunner;
+import com.svi.solitaire.utils.BoardAnalyzer;
 import com.svi.solitaire.utils.MoveEvaluator;
 import com.svi.solitaire.utils.MoveExecutor;
 import com.svi.solitaire.utils.MoveGenerator;
@@ -14,7 +15,8 @@ public class Main {
         Random random = new Random();
 
         MoveGenerator moveGenerator = new MoveGenerator();
-        MoveEvaluator moveEvaluator = new MoveEvaluator();
+        BoardAnalyzer boardAnalyzer = new BoardAnalyzer();
+        MoveEvaluator moveEvaluator = new MoveEvaluator(boardAnalyzer);
         MoveExecutor moveExecutor = new MoveExecutor();
 
         GameRunner gameRunner = new GameRunner(moveGenerator, moveEvaluator, moveExecutor);

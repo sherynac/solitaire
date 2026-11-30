@@ -63,12 +63,8 @@ public class MoveGenerator {
         Foundation foundation = game.getFoundation(card.getSuit());
 
         if (foundation.canAccept(card)) {
-            moves.add(new Move(
-                    MoveType.TALON_TO_FOUNDATION,
-                    card,
-                    Constants.NONE,
-                    card.getSuit().ordinal(),
-                    1
+            moves.add(new Move(MoveType.TALON_TO_FOUNDATION, card,
+                    Constants.NONE, card.getSuit().ordinal(), 1
             ));
         }
     }
@@ -89,16 +85,12 @@ public class MoveGenerator {
 
         Maneuver maneuver = game.getManeuver();
 
-        for (int i = 0; i < Constants.MANEUVER_COLUMNS; i++) {
-            ManeuverPile destination = maneuver.getColumn(i);
+        for (int index = 0; index < Constants.MANEUVER_COLUMNS; index++) {
+            ManeuverPile destination = maneuver.getColumn(index);
 
             if (destination.canAccept(card)) {
-                moves.add(new Move(
-                        MoveType.TALON_TO_MANEUVER,
-                        card,
-                        Constants.NONE,
-                        i,
-                        1
+                moves.add(new Move(MoveType.TALON_TO_MANEUVER, card,
+                        Constants.NONE, index, 1
                 ));
             }
         }
@@ -145,12 +137,8 @@ public class MoveGenerator {
         Foundation foundation = game.getFoundation(topCard.getSuit());
 
         if (foundation.canAccept(topCard)) {
-            moves.add(new Move(
-                    MoveType.MANEUVER_TO_FOUNDATION,
-                    topCard,
-                    from,
-                    topCard.getSuit().ordinal(),
-                    1
+            moves.add(new Move(MoveType.MANEUVER_TO_FOUNDATION, topCard,
+                    from, topCard.getSuit().ordinal(), 1
             ));
         }
     }
@@ -183,12 +171,8 @@ public class MoveGenerator {
                     continue;
                 }
 
-                moves.add(new Move(
-                        MoveType.MANEUVER_TO_MANEUVER,
-                        runBase,
-                        from,
-                        to,
-                        count
+                moves.add(new Move(MoveType.MANEUVER_TO_MANEUVER, runBase,
+                        from, to, count
                 ));
             }
         }
@@ -204,20 +188,12 @@ public class MoveGenerator {
         Talon talon = game.getTalon();
 
         if (talon.canDraw()) {
-            moves.add(new Move(
-                    MoveType.DRAW,
-                    null,
-                    Constants.NONE,
-                    Constants.NONE,
-                    0
+            moves.add(new Move(MoveType.DRAW, null, Constants.NONE,
+                    Constants.NONE, 0
             ));
         } else if (talon.canRestack()) {
-            moves.add(new Move(
-                    MoveType.RESTACK,
-                    null,
-                    Constants.NONE,
-                    Constants.NONE,
-                    0
+            moves.add(new Move(MoveType.RESTACK, null, Constants.NONE,
+                    Constants.NONE, 0
             ));
         }
     }

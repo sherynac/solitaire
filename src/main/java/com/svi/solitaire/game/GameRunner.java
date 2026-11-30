@@ -72,14 +72,13 @@ public class GameRunner {
             ConsoleView.printDeck("Displaying initial deck of cards: ", deck);
         }
 
-        if (shuffleChoice != ShuffleType.NO_SHUFFLE) {
-            deck.setGameDeck(switch (shuffleChoice) {
+        deck.setGameDeck(
+                switch (shuffleChoice) {
                 case IN_FARO -> Shuffler.doPerfectShuffle(shuffleCount, deck.getGameDeck(), true);
                 case OUT_FARO -> Shuffler.doPerfectShuffle(shuffleCount, deck.getGameDeck(), false);
                 case RANDOM -> Shuffler.doRandomShuffle(shuffleCount, deck.getGameDeck());
                 case NO_SHUFFLE -> deck.getGameDeck();
-            });
-        }
+        });
 
         if (toDisplay) {
             ConsoleView.printDeck("Displaying shuffled deck of cards: ", deck);
