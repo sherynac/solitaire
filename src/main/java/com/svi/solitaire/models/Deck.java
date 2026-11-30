@@ -18,7 +18,7 @@ public class Deck {
     }
 
     public Deque<Card> getGameDeck() {
-        return gameDeck;
+        return new ArrayDeque<>(gameDeck);
     }
 
     public void setGameDeck (Deque<Card> gameDeck) {
