@@ -1,5 +1,6 @@
 package com.svi.solitaire.models.piles;
 
+import com.svi.solitaire.enums.Constants;
 import com.svi.solitaire.models.Card;
 
 import java.util.ArrayList;
@@ -7,9 +8,7 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * Represents the maneuver area of a Solitaire game, consisting of seven columns
- * where cards are arranged and moved according to the game rules.
- *
+ * Represents the maneuver area consisting of seven columns
  * @author Sheryn Cagulada
  * @version 1.0
  */
@@ -23,7 +22,7 @@ public class Maneuver {
     public Maneuver() {
         columnList = new ArrayList<>();
 
-        for (int i = 0; i < 7; i++) {
+        for (int col = 0; col < Constants.MANEUVER_COLUMNS; col++) {
             ManeuverPile tableauColumn = new ManeuverPile();
             columnList.add(tableauColumn);
         }
