@@ -3,69 +3,69 @@ package com.svi.solitaire.models;
 import com.svi.solitaire.enums.Rank;
 import com.svi.solitaire.enums.Suit;
 
-/**
- * Card representation stores the Suit and Rank of an object
- *
- * @param rank the card rank
- * @param suit the card suit
- */
-public record Card(Rank rank, Suit suit) {
-    public Card(Suit suit, Rank rank) {
-        this(rank, suit);
+import java.util.Objects;
+
+public class Card implements Comparable<Card> {
+    private Rank rank;
+    private Suit suit;
+
+    public Card(Suit suit, Rank rank)  {
+        this.rank = rank;
+        this.suit = suit;
     }
 
-    /**
-     * Checks if the card is red
-     *
-     * @return true if red; false otherwise
-     */
+    public Rank getRank() {
+        return rank;
+    }
+
+    public Suit getSuit() {
+        return suit;
+    }
+
     public boolean isRed() {
-        return Suit.HEARTS == suit || Suit.DIAMONDS == suit;
+        if (Suit.HEARTS == suit || Suit.DIAMONDS == suit) {
+            return true;
+        } else {
+            return false;
+        }
     }
 
-    /**
-     * Checks if the card and another card is of opposite colors
-     *
-     * @param other the other card
-     * @return true if opposite colors; false otherwise
-     */
-    public boolean isOppositeColor(Card other) {
-        return !suit.isRed() == other.suit().isRed();
+    public boolean isOppositeColor(Card card) {
+        return !suit.isRed() == card.getSuit().isRed();
     }
 
-    /**
-     * Checks if the card is one rank lower than the other card
-     *
-     * @param other the other card
-     * @return true if card is one lower than other rank and opposite colors; false otherwise
-     */
     public boolean isOneLowerThan(Card other) {
-        return rank.getValue() == other.rank().getValue() - 1
+        return rank.getValue() == other.getRank().getValue() - 1
                 && isOppositeColor(other);
     }
 
-    /**
-     * Checks if card is equal to another object
-     *
-     * @param obj   the reference object with which to compare.
-     * @return  true if equal; false otherwise
-     */
     @Override
     public boolean equals(Object obj) {
         if (this == obj) return true;
-        if (!(obj instanceof Card(Rank rank1, Suit suit1))) return false;
+        if (!(obj instanceof Card)) return false;
 
-        return suit == suit1 && rank == rank1;
+        Card other = (Card) obj;
+
+        return suit == other.suit && rank == other.rank;
     }
 
-    /**
-     * Creates the card String representation
-     *
-     * @return card string representation
-     */
+    @Override
+    public int hashCode() {
+        return Objects.hash(suit, rank);
+    }
+
     @Override
     public String toString() {
-        return suit.getSymbol() + "-" + rank.getSymbol();
+        StringBuilder stringBuilder = new StringBuilder();
+
+        stringBuilder.append(suit.getSymbol()).append("-");
+        stringBuilder.append(rank.getSymbol());
+
+        return stringBuilder.toString();
     }
 
+    @Override
+    public int compareTo(Card o) {
+        return 0;
+    }
 }

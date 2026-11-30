@@ -1,8 +1,10 @@
-package com.svi.solitaire.solver;
+package com.svi.solitaire.utils;
 
+import com.svi.solitaire.enums.MoveType;
+import com.svi.solitaire.models.Move;
 import com.svi.solitaire.models.piles.Maneuver;
 import com.svi.solitaire.models.piles.Talon;
-import com.svi.solitaire.utils.Constants;
+import com.svi.solitaire.enums.Constants;
 import com.svi.solitaire.models.Card;
 import com.svi.solitaire.models.Game;
 import com.svi.solitaire.models.piles.Foundation;
@@ -58,14 +60,14 @@ public class MoveGenerator {
             return;
         }
 
-        Foundation foundation = game.getFoundation(card.suit());
+        Foundation foundation = game.getFoundation(card.getSuit());
 
         if (foundation.canAccept(card)) {
             moves.add(new Move(
                     MoveType.TALON_TO_FOUNDATION,
                     card,
                     Constants.NONE,
-                    card.suit().ordinal(),
+                    card.getSuit().ordinal(),
                     1
             ));
         }
@@ -94,7 +96,7 @@ public class MoveGenerator {
                 moves.add(new Move(
                         MoveType.TALON_TO_MANEUVER,
                         card,
-                        -1,
+                        Constants.NONE,
                         i,
                         1
                 ));
@@ -140,14 +142,14 @@ public class MoveGenerator {
             List<Move> moves
     ) {
         Card topCard = source.peekTop();
-        Foundation foundation = game.getFoundation(topCard.suit());
+        Foundation foundation = game.getFoundation(topCard.getSuit());
 
         if (foundation.canAccept(topCard)) {
             moves.add(new Move(
                     MoveType.MANEUVER_TO_FOUNDATION,
                     topCard,
                     from,
-                    topCard.suit().ordinal(),
+                    topCard.getSuit().ordinal(),
                     1
             ));
         }

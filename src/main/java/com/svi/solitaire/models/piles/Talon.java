@@ -138,7 +138,7 @@ public class Talon {
         List<Card> known = waste.snapshot();
 
         if (!known.isEmpty()) {
-            known.removeLast();
+            known.remove(waste.size() - 1);
         }
 
         for (Card card : stock.topFirst()) {

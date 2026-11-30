@@ -1,7 +1,8 @@
-package com.svi.solitaire.solver;
+package com.svi.solitaire.utils;
 
+import com.svi.solitaire.models.Move;
 import com.svi.solitaire.models.piles.Foundation;
-import com.svi.solitaire.utils.Constants;
+import com.svi.solitaire.enums.Constants;
 import com.svi.solitaire.enums.Suit;
 import com.svi.solitaire.models.Card;
 import com.svi.solitaire.models.Game;
@@ -46,13 +47,13 @@ public class MoveEvaluator {
      */
     public int evaluate(Move move, Game game) {
         return switch (move.type()) {
-            case TALON_TO_FOUNDATION, MANEUVER_TO_FOUNDATION -> 
+            case TALON_TO_FOUNDATION, MANEUVER_TO_FOUNDATION ->
                     evaluateToFoundation(move, game);
-            case TALON_TO_MANEUVER -> 
+            case TALON_TO_MANEUVER ->
                     evaluateTalonToManeuver(move, game);
-            case MANEUVER_TO_MANEUVER -> 
+            case MANEUVER_TO_MANEUVER ->
                     evaluateManeuverToManeuver(move, game);
-            
+
             case DRAW -> Constants.DRAW_SCORE;
             case RESTACK -> Constants.RESTACK_SCORE;
         };
@@ -156,7 +157,7 @@ public class MoveEvaluator {
      * @return true if no sequences can be built; false otherwise
      */
     private boolean isSafeForFoundation(Card card, Game game) {
-        int rank = card.rank().getValue();
+        int rank = card.getRank().getValue();
 
         if (rank <= 2) { // automatic A & 2
             return true;

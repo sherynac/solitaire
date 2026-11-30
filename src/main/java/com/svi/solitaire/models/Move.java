@@ -1,7 +1,7 @@
-package com.svi.solitaire.solver;
+package com.svi.solitaire.models;
 
 import com.svi.solitaire.enums.Suit;
-import com.svi.solitaire.models.Card;
+import com.svi.solitaire.enums.MoveType;
 
 /**
  * Represents a move that can be performed during a Solitaire game.

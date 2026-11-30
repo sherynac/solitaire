@@ -3,14 +3,13 @@ package com.svi.solitaire.game;
 import com.svi.solitaire.io.ConsoleView;
 import com.svi.solitaire.models.Deck;
 import com.svi.solitaire.models.Game;
-import com.svi.solitaire.shuffle.strategies.ShuffleStrategy;
-import com.svi.solitaire.shuffle.ShuffleStrategyFactory;
-import com.svi.solitaire.shuffle.ShuffleType;
-import com.svi.solitaire.solver.Move;
-import com.svi.solitaire.solver.MoveEvaluator;
-import com.svi.solitaire.solver.MoveExecutor;
-import com.svi.solitaire.solver.MoveGenerator;
-import com.svi.solitaire.utils.Constants;
+import com.svi.solitaire.enums.ShuffleType;
+import com.svi.solitaire.models.Move;
+import com.svi.solitaire.utils.MoveEvaluator;
+import com.svi.solitaire.utils.MoveExecutor;
+import com.svi.solitaire.utils.MoveGenerator;
+import com.svi.solitaire.enums.Constants;
+import com.svi.solitaire.utils.Shuffler;
 
 import java.util.List;
 
@@ -74,9 +73,12 @@ public class GameRunner {
         }
 
         if (shuffleChoice != ShuffleType.NO_SHUFFLE) {
-            ShuffleStrategy shuffleStrategy = ShuffleStrategyFactory.create(shuffleChoice);
-            deck.setShuffleStrategy(shuffleStrategy);
-            deck.shuffleDeck(shuffleCount);
+            deck.setGameDeck(switch (shuffleChoice) {
+                case IN_FARO -> Shuffler.doPerfectShuffle(shuffleCount, deck.getGameDeck(), true);
+                case OUT_FARO -> Shuffler.doPerfectShuffle(shuffleCount, deck.getGameDeck(), false);
+                case RANDOM -> Shuffler.doRandomShuffle(shuffleCount, deck.getGameDeck());
+                case NO_SHUFFLE -> deck.getGameDeck();
+            });
         }
 
         if (toDisplay) {

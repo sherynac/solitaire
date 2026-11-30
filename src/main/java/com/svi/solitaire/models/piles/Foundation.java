@@ -42,17 +42,17 @@ public class Foundation extends DequePile {
      * @return true if card can be accepted; false otherwise
      */
     public boolean canAccept(Card card) {
-        if (card == null || card.suit() != suit) {
+        if (card == null || card.getSuit() != suit) {
             return false;
         }
 
         if (isEmpty()) {
-            return card.rank() == Rank.ACE;
+            return card.getRank() == Rank.ACE;
         }
 
         Card foundationTop = peekTop();
 
-        return card.rank().getValue() == foundationTop.rank().getValue() + 1;
+        return card.getRank().getValue() == foundationTop.getRank().getValue() + 1;
     }
 
     /**

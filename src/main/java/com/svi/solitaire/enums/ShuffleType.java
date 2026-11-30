@@ -1,4 +1,4 @@
-package com.svi.solitaire.shuffle;
+package com.svi.solitaire.enums;
 
 public enum ShuffleType {
     RANDOM("Random Shuffle"),

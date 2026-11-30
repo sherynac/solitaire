@@ -1,7 +1,6 @@
 package com.svi.solitaire.models.piles;
 
 import com.svi.solitaire.models.Card;
-import com.svi.solitaire.solver.Move;
 
 import java.util.ArrayList;
 import java.util.Collections;

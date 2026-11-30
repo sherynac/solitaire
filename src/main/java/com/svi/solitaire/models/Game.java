@@ -2,7 +2,7 @@ package com.svi.solitaire.models;
 
 import com.svi.solitaire.models.piles.Maneuver;
 import com.svi.solitaire.models.piles.Talon;
-import com.svi.solitaire.utils.Constants;
+import com.svi.solitaire.enums.Constants;
 import com.svi.solitaire.enums.Suit;
 import com.svi.solitaire.models.piles.Foundation;
 import com.svi.solitaire.models.piles.ManeuverPile;
@@ -63,7 +63,7 @@ public class Game {
             throw new IllegalArgumentException("The waste is empty. ");
         }
 
-        foundations.get(card.suit()).add(card);
+        foundations.get(card.getSuit()).add(card);
         talon.removeFromWaste();
     }
 
@@ -95,7 +95,7 @@ public class Game {
             throw new IllegalStateException("Column " + column + " is empty.");
         }
 
-        foundations.get(card.suit()).add(card);
+        foundations.get(card.getSuit()).add(card);
         source.removeTop();
 
         if (source.hasHiddenCards() && source.hasNoVisibleCards()) {

@@ -224,7 +224,7 @@ public class ManeuverPile implements Pile {
         }
 
         if (visibleCards.isEmpty()) {
-            return card.rank() == Rank.KING;
+            return card.getRank() == Rank.KING;
         }
 
         Card exposedCard = visibleCards.peekLast();

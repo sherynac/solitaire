@@ -1,6 +1,6 @@
 package com.svi.solitaire.io;
 
-import com.svi.solitaire.utils.Constants;
+import com.svi.solitaire.enums.Constants;
 import com.svi.solitaire.enums.Rank;
 import com.svi.solitaire.enums.Suit;
 import com.svi.solitaire.models.Card;
@@ -53,7 +53,7 @@ public class FileHandler {
             String line;
 
             while ((line = br.readLine()) != null) {
-                String[] cards = line.split(",");
+                String[] cards = line.split(Constants.DECK_DELIMITER);
 
                 for (String cardString : cards) {
                     Card card = parseCard(cardString.trim());
@@ -73,7 +73,7 @@ public class FileHandler {
      */
     private static Card parseCard(String cardString) {
 
-        String[] parts = cardString.split("-");
+        String[] parts = cardString.split(Constants.CARD_DELIMITER);
 
         if (parts.length != Constants.CARD_PARTS) {
             throw new IllegalArgumentException("Incorrect Card Format: " + cardString);

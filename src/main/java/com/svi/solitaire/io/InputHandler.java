@@ -1,7 +1,7 @@
 package com.svi.solitaire.io;
 
-import com.svi.solitaire.shuffle.ShuffleType;
-import com.svi.solitaire.utils.Constants;
+import com.svi.solitaire.enums.ShuffleType;
+import com.svi.solitaire.enums.Constants;
 
 import java.util.Scanner;
 
@@ -27,17 +27,15 @@ public class InputHandler {
      * @return the entered filename
      */
     public static String inputFileName() {
-        String filename;
-        String filePrompt = "\nEnter filename for card deck: ";
-
         while (true) {
-            ConsoleView.printPrompt(filePrompt);
-            filename = scanner.nextLine().trim();
-            if (filename.isBlank()) {
-                ConsoleView.printErrorMessage("Make sure to enter a filename.");
-            } else {
+            ConsoleView.printPrompt("\nEnter filename for card deck: ");
+            String filename = scanner.nextLine().trim();
+
+            if (!filename.isBlank()) {
                 return filename;
             }
+
+            ConsoleView.printErrorMessage("Make sure to enter a filename.");
         }
     }
 
@@ -47,27 +45,21 @@ public class InputHandler {
      * @return the entered draw count
      */
     public static int inputDrawCount() {
-        int drawCount;
+        String prompt = """
 
-        String drawPrompt = """
-                
-                How many draws from talon?
-                1 = Draw One
-                3 = Draw Three
-                (1/3)>\s""";
+            How many draws from talon?
+            1 = Draw One
+            3 = Draw Three
+            (1/3)> """;
 
         while (true) {
-            try {
-                ConsoleView.printPrompt(drawPrompt);
-                drawCount = Integer.parseInt(scanner.nextLine().trim());
-                if (drawCount != 1 && drawCount != 3) {
-                    ConsoleView.printErrorMessage("Invalid choice. Please enter 1 or 3.");
-                } else {
-                    return drawCount;
-                }
-            } catch (NumberFormatException nfe) {
-                ConsoleView.printErrorMessage("Make sure to enter a number. Kindly re-enter a value.");
+            int drawCount = inputInt(prompt, 1, 3);
+
+            if (drawCount == 1 || drawCount == 3) {
+                return drawCount;
             }
+
+            ConsoleView.printErrorMessage("Invalid choice. Please enter 1 or 3.");
         }
     }
 
@@ -77,29 +69,21 @@ public class InputHandler {
      * @return the chosen shuffle type
      */
     public static ShuffleType inputShuffleChoice() {
-        int shuffleChoice;
-        final int IN_FARO_SHUFFLE_CHOICE = 1;
-        final int OUT_FARO_SHUFFLE_CHOICE = 2;
-        final int RANDOM_SHUFFLE_CHOICE = 3;
-        final int NO_SHUFFLE_CHOICE = 4;
+        String prompt = """
 
-        String shufflePrompt = """
-                
-                How do you want to shuffle?
-                1. Perfect Shuffle (In-Faro)
-                2. Perfect Shuffle (Out-Faro)
-                3. Random Shuffle
-                4. No Shuffle
-                (1-4)>\s""";
+            How do you want to shuffle?
+            1. Perfect Shuffle (In-Faro)
+            2. Perfect Shuffle (Out-Faro)
+            3. Random Shuffle
+            4. No Shuffle
+            (1-4)> """;
 
-        shuffleChoice = inputInt(shufflePrompt, IN_FARO_SHUFFLE_CHOICE, NO_SHUFFLE_CHOICE);
-
-        return switch (shuffleChoice) {
-            case IN_FARO_SHUFFLE_CHOICE -> ShuffleType.IN_FARO;
-            case OUT_FARO_SHUFFLE_CHOICE -> ShuffleType.OUT_FARO;
-            case RANDOM_SHUFFLE_CHOICE -> ShuffleType.RANDOM;
-            case NO_SHUFFLE_CHOICE -> ShuffleType.NO_SHUFFLE;
-            default -> throw new NullPointerException("Shuffle Choice does not exist");
+        return switch (inputInt(prompt, 1, 4)) {
+            case 1 -> ShuffleType.IN_FARO;
+            case 2 -> ShuffleType.OUT_FARO;
+            case 3 -> ShuffleType.RANDOM;
+            case 4 -> ShuffleType.NO_SHUFFLE;
+            default -> throw new IllegalStateException("Unexpected shuffle choice");
         };
     }
 
@@ -109,16 +93,14 @@ public class InputHandler {
      * @return the simulation choice
      */
     public static int inputSimulationChoice() {
-        int simChoice;
-        String simPrompt = """
-                
-                How do you want to simulate?
-                1. Single Game
-                2. Check win rate
-                (1/2)>\s""";
+        String prompt = """
+            
+            How do you want to simulate?
+            1. Single Game
+            2. Check win rate
+            (1/2)> """;
 
-        simChoice = inputInt(simPrompt, 1, 2);
-        return simChoice;
+        return inputInt(prompt, 1, 2);
     }
 
     /**
@@ -127,12 +109,11 @@ public class InputHandler {
      * @return the number of games
      */
     public static int inputGameCount() {
-        int gameCount;
-        String gamePrompt = "Enter number of games to simulate (1-1000): ";
-
-        gameCount = inputInt(gamePrompt, Constants.MIN_GAMES, Constants.MAX_GAMES);
-
-        return gameCount;
+        return inputInt(
+                "Enter number of games to simulate (1-1000): ",
+                Constants.MIN_GAMES,
+                Constants.MAX_GAMES
+        );
     }
 
     /**
@@ -143,14 +124,14 @@ public class InputHandler {
     public static boolean playAgain() {
         while (true) {
             ConsoleView.printPrompt("\nDo you want to play again? (y/n): ");
-            String input = scanner.nextLine();
+            String input = scanner.nextLine().trim();
             if (input.equalsIgnoreCase("y")) {
                 return true;
             } else if (input.equalsIgnoreCase("n")) {
                 return false;
-            } else {
-                ConsoleView.printErrorMessage("Make sure to enter either y/n only.");
             }
+
+            ConsoleView.printErrorMessage("Make sure to enter either y/n only.");
         }
     }
 
@@ -177,5 +158,4 @@ public class InputHandler {
             }
         }
     }
-
 }

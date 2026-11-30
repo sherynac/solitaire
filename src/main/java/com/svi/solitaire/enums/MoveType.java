@@ -1,4 +1,4 @@
-package com.svi.solitaire.solver;
+package com.svi.solitaire.enums;
 
 public enum MoveType {
     TALON_TO_FOUNDATION,

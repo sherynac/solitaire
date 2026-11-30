@@ -1,8 +1,8 @@
 package com.svi.solitaire.game;
 
 import com.svi.solitaire.models.Deck;
-import com.svi.solitaire.shuffle.ShuffleType;
-import com.svi.solitaire.utils.Constants;
+import com.svi.solitaire.enums.ShuffleType;
+import com.svi.solitaire.enums.Constants;
 
 import java.util.ArrayList;
 import java.util.List;

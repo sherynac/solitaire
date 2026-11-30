@@ -1,4 +1,4 @@
-package com.svi.solitaire.utils;
+package com.svi.solitaire.enums;
 
 /**
  * Contains the constant values used in the Solitaire game
@@ -6,6 +6,8 @@ package com.svi.solitaire.utils;
 public final class Constants {
 
     // Deck Constants
+    public static final String DECK_DELIMITER = ",";
+    public static final String CARD_DELIMITER = "-";
     public static final int DECK_START = 0;
     public static final int DECK_SIZE = 52;
     public static final int DECK_HALF = 26;

@@ -2,7 +2,7 @@ package com.svi.solitaire.io;
 
 import com.svi.solitaire.models.Deck;
 import com.svi.solitaire.models.Game;
-import com.svi.solitaire.solver.Move;
+import com.svi.solitaire.models.Move;
 
 /**
  * Displays messages and states to the console

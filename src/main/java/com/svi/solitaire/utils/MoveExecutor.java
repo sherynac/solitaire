@@ -1,6 +1,7 @@
-package com.svi.solitaire.solver;
+package com.svi.solitaire.utils;
 
 import com.svi.solitaire.models.Game;
+import com.svi.solitaire.models.Move;
 
 /**
  * Executes generated moves by applying the corresponding state changes

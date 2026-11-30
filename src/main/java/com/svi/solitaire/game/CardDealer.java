@@ -5,7 +5,7 @@ import com.svi.solitaire.models.piles.Talon;
 import com.svi.solitaire.models.Card;
 import com.svi.solitaire.models.Deck;
 import com.svi.solitaire.models.piles.Stock;
-import com.svi.solitaire.utils.Constants;
+import com.svi.solitaire.enums.Constants;
 
 /**
  * Deals the deck into the maneuver and talon for the game

@@ -1,7 +1,5 @@
 package com.svi.solitaire.models;
 
-import com.svi.solitaire.shuffle.strategies.ShuffleStrategy;
-
 import java.util.*;
 
 /**
@@ -12,21 +10,19 @@ import java.util.*;
  */
 public class Deck {
     private final Deque<Card> originalDeck;
-    private final Deque<Card> gameDeck;
-    private ShuffleStrategy shuffleStrategy;
+    private Deque<Card> gameDeck;
 
     public Deck(Deque<Card> readDeck) {
         originalDeck = readDeck;
         gameDeck = new ArrayDeque<>(originalDeck);
     }
 
-    /**
-     * Sets a shuffle strategy
-     *
-     * @param shuffleStrategy chosen shuffle strategy
-     */
-    public void setShuffleStrategy(ShuffleStrategy shuffleStrategy) {
-        this.shuffleStrategy = shuffleStrategy;
+    public Deque<Card> getGameDeck() {
+        return gameDeck;
+    }
+
+    public void setGameDeck (Deque<Card> gameDeck) {
+        this.gameDeck = gameDeck;
     }
 
     /**
@@ -63,17 +59,6 @@ public class Deck {
      */
     public boolean hasNext() {
         return gameDeck.iterator().hasNext();
-    }
-
-    /**
-     * Shuffles the deck based on shuffle strategy and number of shuffles
-     *
-     * @param shuffleCount number of shuffles
-     */
-    public void shuffleDeck(int shuffleCount) {
-        Deque<Card> shuffled = shuffleStrategy.shuffle(shuffleCount, new ArrayDeque<>(gameDeck));
-        gameDeck.clear();
-        gameDeck.addAll(shuffled);
     }
 
     /**
