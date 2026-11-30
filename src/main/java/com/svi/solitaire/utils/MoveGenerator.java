@@ -138,8 +138,7 @@ public class MoveGenerator {
 
         if (foundation.canAccept(topCard)) {
             moves.add(new Move(MoveType.MANEUVER_TO_FOUNDATION, topCard,
-                    from, topCard.getSuit().ordinal(), 1
-            ));
+                    from, topCard.getSuit().ordinal(), 1));
         }
     }
 
@@ -172,8 +171,7 @@ public class MoveGenerator {
                 }
 
                 moves.add(new Move(MoveType.MANEUVER_TO_MANEUVER, runBase,
-                        from, to, count
-                ));
+                        from, to, count));
             }
         }
     }
@@ -189,12 +187,10 @@ public class MoveGenerator {
 
         if (talon.canDraw()) {
             moves.add(new Move(MoveType.DRAW, null, Constants.NONE,
-                    Constants.NONE, 0
-            ));
+                    Constants.NONE, 0));
         } else if (talon.canRestack()) {
             moves.add(new Move(MoveType.RESTACK, null, Constants.NONE,
-                    Constants.NONE, 0
-            ));
+                    Constants.NONE, 0));
         }
     }
 }

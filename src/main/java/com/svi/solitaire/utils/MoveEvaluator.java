@@ -1,12 +1,9 @@
 package com.svi.solitaire.utils;
 
 import com.svi.solitaire.models.Move;
-import com.svi.solitaire.models.piles.Foundation;
 import com.svi.solitaire.enums.Constants;
-import com.svi.solitaire.enums.Suit;
 import com.svi.solitaire.models.Card;
 import com.svi.solitaire.models.Game;
-import com.svi.solitaire.models.piles.ManeuverPile;
 
 import java.util.List;
 

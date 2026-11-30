@@ -9,7 +9,7 @@ import com.svi.solitaire.models.piles.Foundation;
 import com.svi.solitaire.models.piles.ManeuverPile;
 
 /**
- * Inspects the board and answers questions about a move and its effect.
+ * Inspects the board and checks a move's effect.
  *
  * @author Sheryn Cagulada
  * @version 1.0
