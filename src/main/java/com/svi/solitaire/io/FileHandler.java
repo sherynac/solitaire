@@ -53,6 +53,10 @@ public class FileHandler {
             String line;
 
             while ((line = br.readLine()) != null) {
+                if (line.isEmpty()) {
+                    continue;
+                }
+
                 String[] cards = line.split(Constants.DECK_DELIMITER);
 
                 for (String cardString : cards) {
